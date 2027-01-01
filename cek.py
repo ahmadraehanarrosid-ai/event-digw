@@ -24,4 +24,13 @@ for i, b in enumerate(baris, 1):
     if any(x in link for x in SAINGAN): salah.append(f'Baris {i}: link toko saingan')
     if not s or s >= kini: berlaku += 1
 if not 3 <= berlaku or len(baris) > 60: salah.append(f'Event berlaku {berlaku}, total {len(baris)} (harus 3 sampai 60)')
+KATA = [x.strip() for x in open('tanya.txt', encoding='utf-8') if x.strip()]
+for i, b in enumerate(KATA, 1):
+    k = [x.strip() for x in b.split('|')]
+    if len(k) != 3: salah.append(f'Tanya baris {i}: harus 3 bagian, sekarang {len(k)}'); continue
+    if k[0] != 'Semua' and k[0] not in GAME: salah.append(f'Tanya baris {i}: isi Semua atau nama game')
+    if not all(any(c.isalnum() for c in x) for x in k[1].split(',')): salah.append(f'Tanya baris {i}: kata kunci kosong')
+    if not 0 < len(k[2]) <= 300: salah.append(f'Tanya baris {i}: jawaban {len(k[2])} huruf, paling banyak 300')
+    if any(x in b.lower() for x in SAINGAN): salah.append(f'Tanya baris {i}: menyebut toko saingan')
+if not 3 <= len(KATA) <= 100: salah.append(f'Tanya jawab {len(KATA)} baris (harus 3 sampai 100)')
 print('\n'.join(salah) or f'BENAR: {berlaku} event berlaku'); sys.exit(bool(salah))
