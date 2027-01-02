@@ -1,7 +1,7 @@
 """Memeriksa event.txt sebelum dikirim. Jalankan: python3 cek.py"""
 import sys
 from datetime import date, datetime, timedelta, timezone
-GAME = ['Mobile Legends', 'Free Fire', 'PUBG Mobile', 'Call of Duty Mobile', 'Honor of Kings', 'Magic Chess: Go Go', 'Valorant']
+GAME = ['Mobile Legends', 'Free Fire', 'PUBG Mobile', 'Call of Duty Mobile', 'Honor of Kings', 'Magic Chess: Go Go', 'Valorant', 'Blood Strike', 'Delta Force', 'Arena of Valor', 'FC Mobile']
 SAINGAN = ['lapakgaming', 'algan', 'kyubi', 'yowanastore', 'unipin', 'codashop', 'vcgamers', 'itemku', 'topuza', 'takapedia', 'tukugamez', 'easly', 'joytify', 'wyqostore', 'lapakhuda']
 salah, berlaku, baris = [], 0, [x.strip() for x in open('event.txt', encoding='utf-8') if x.strip()]
 kini = datetime.now(timezone(timedelta(hours=7))).date()
